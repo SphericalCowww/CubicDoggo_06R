@@ -1,6 +1,6 @@
 # Cubic Doggo 06R: Homemade 12-DOF 4-Legged Robot Recipe, With IMU
 
-Cubic Doggo 06R High Mobility is an upgrade from the base <a href="https://github.com/SphericalCowww/CubicDoggo">Cubic Doggo</a>. It receives several mechanical improvements and applies an IMU for balance. The upgraded CADv2 files can be found in <a href="https://github.com/SphericalCowww/CubicDoggo_06R/tree/main/src/my_robot_description/mesh/CADv2">GitHub directory</a>/<a href="https://www.printables.com/model/1790901-cubic-doggo-06r-high-mobility">Printables</a>.
+Cubic Doggo 06R High Mobility is an upgrade from the base <a href="https://github.com/SphericalCowww/CubicDoggo">Cubic Doggo</a>. It receives several mechanical improvements and uses an IMU for balance. The upgraded CADv2 files can be found in <a href="https://github.com/SphericalCowww/CubicDoggo_06R/tree/main/src/my_robot_description/mesh/CADv2">GitHub directory</a>/<a href="https://www.printables.com/model/1790901-cubic-doggo-06r-high-mobility">Printables</a>.
 
 Demos: wobbly IMU (<a href="https://www.reddit.com/r/robotics/comments/1u1iql9/cubic_doggo_update_wobbly_imu/">Reddit</a>/<a href="https://www.reddit.com/r/ROS/comments/1u1j9yf/cubic_doggo_update_wobbly_imu/">Reddit</a>), standing IMU tunning (<a href="https://www.reddit.com/r/robotics/comments/1ugo3kj/cubic_doggo_update_returning_to_basics_after_all/">Reddit</a>/<a href="https://www.reddit.com/r/ROS/comments/1ugw66z/cubic_doggo_update_returning_to_basics_after_all/">Reddit</a>), leg lifting (<a href="https://www.reddit.com/r/robotics/comments/1ux2n51/cubic_doggo_update_what_does_it_takes_to_lift_its/">Reddit</a>), walking with IMU (<a href="https://www.reddit.com/r/robotics/comments/1v69uqf/cubic_doggo_upgrade_walking_with_imu/">Reddit</a>)
 
@@ -41,13 +41,13 @@ src="https://github.com/SphericalCowww/CubicDoggo_06R/blob/main/CubicDoggo7.png"
 | IMU | <a href="https://de.aliexpress.com/item/1005009869623539.html">BMI088</a> | 1 | rate available at 200 Hz after ROS2 ``imu_filter_madgwick`` |
 | IMU | <a href="https://de.aliexpress.com/item/1005010500159119.html">ICM-42688-P</a> | 1 | rate available at 200-400 Hz after ROS2 ``imu_filter_madgwick`` |
 
-So far, only BNO055 is tested. Future incorporation with BMI088 or ICM-42688-P will likely improve the IMU performance: the current PID oscillation is potentially caused by delayed IMU correction at the BNO055 readout rate set of 50 Hz.
+So far, only BNO055 has been tested. Future incorporation with BMI088 or ICM-42688-P will likely improve the IMU performance: the current PID oscillation is potentially caused by delayed IMU correction at the BNO055 readout rate set to 50 Hz.
 
 ## Testing IMU/Peripherals
 
-### Testing IMU BN055
+### Testing IMU BNO055
 
-Following <a href="https://cdn-learn.adafruit.com/downloads/pdf/bno055-absolute-orientation-sensor-with-raspberry-pi-and-beaglebone-black.pdf">link</a>. It's a bit outdated, so do change up a bit and actually connect via I2C instead for RaspPi > 3:
+Follow <a href="https://cdn-learn.adafruit.com/downloads/pdf/bno055-absolute-orientation-sensor-with-raspberry-pi-and-beaglebone-black.pdf">link</a>; it's a bit outdated, so do change it up a bit and actually connect via I2C instead for RaspPi > 3:
 
   * Vin to 1
   * GND to 9 
